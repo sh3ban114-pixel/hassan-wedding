@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl" data-title="تهاني {groom} | صفحة العريس"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>تهاني علي | صفحة العريس</title><link rel="stylesheet" href="style.css"><body><main><section id="inbox"><div class="line" data-t="{family}">أفراح السلامي</div><h1 data-t="تهاني {groom}">تهاني علي</h1>
+<form id="login"><label>رمز دخول العريس<input name="password" type="password" required autocomplete="current-password"></label><button class="btn">عرض التهاني</button><output role="status"></output></form>
+<div id="board" hidden><details id="media"><summary>الفيديو والموسيقى والتعليق الصوتي</summary>
+<small>الحد الأقصى 50 ميجابايت لكل ملف. يظهر الملف للضيوف بعد حفظه.</small>
+<div data-kind="intro"><label>فيديو البداية · MP4<input type="file" accept="video/mp4,.mp4"></label><video playsinline controls hidden></video><button class="btn">حفظ الفيديو</button> <button class="link" hidden>إزالة</button><p role="status"></p></div>
+<div data-kind="music"><label>موسيقى الدعوة · MP3<input type="file" accept="audio/mpeg,.mp3"></label><audio controls hidden></audio><button class="btn">حفظ الموسيقى</button> <button class="link" hidden>إزالة</button><p role="status"></p></div>
+<div data-kind="voice"><label>تعليق دعوة الأب · MP3<input type="file" accept="audio/mpeg,.mp3"></label><audio controls hidden></audio><button class="btn">حفظ التعليق</button> <button class="link" hidden>إزالة</button><p role="status"></p></div>
+</details><div id="stats"></div><button id="refresh" class="btn">تحديث</button> <button id="logout" class="link">خروج</button><div id="archive">
+<h3>ذكريات ليلة العمر</h3>
+<p>تُحفظ الردود تلقائيًا بعد الزواج في <a href="memories.html"><u>صفحة الذكرى</u></a>، وتُفتح برمز دخولك نفسه.</p>
+<p>ولنسخة إضافية بنفسك، احفظ الردود الحالية في ملف مستقل. اختر كلمة مرور جديدة للملف واحتفظ بها، فلا يمكن استرجاعها إذا نسيتها.</p>
+<label>كلمة مرور الملف<input id="secret" type="password" minlength="12" autocomplete="new-password" placeholder="12 حرفًا على الأقل"></label>
+<label>تأكيد كلمة المرور<input id="repeat" type="password" autocomplete="new-password"></label>
+<button id="backup" class="btn">تصدير نسخة احتياطية للتهاني</button>
+<small>ملف HTML مشفّر يشمل كل الردود وتفاصيل الحضور والتواريخ، ويمكن فتحه دون إنترنت.</small>
+<button id="memories" class="btn">تحويل التهاني إلى موقع ذكريات</button>
+<small>ملف index.html مستقل للرفع على GitHub Pages. يعرض التهاني بعد إدخال كلمة المرور. استخدم مستودعًا مستقلًا حتى لا تستبدل الدعوة.</small>
+<p id="notice" role="status"></p><a id="retry" class="link" hidden>تنزيل الملف مرة أخرى</a>
+</div><p id="state" role="status"></p><div id="rows"></div></div>
+<a class="login" href="./">العودة إلى الدعوة</a></section></main><script src="config.js"></script><script src="card.js"></script><script src="api.js"></script><script src="vault.js"></script><script src="app.js"></script><script src="archive.js"></script></body></html>
