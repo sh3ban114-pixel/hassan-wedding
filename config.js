@@ -41,11 +41,11 @@ window.CARD = {
 
   // ── الصور والوسائط (أسماء الملفات) ──
   photos: { groom: 'groom.webp', father: 'father.webp' },
-  // التعليق الصوتي شاغر الآن: ارفع التسجيل باسم voice.mp3 داخل مجلد media فيشتغل تلقائيًا دون أي تعديل
+  // لتغيير التعليق الصوتي ارفع التسجيل الجديد باسم voice.mp3 داخل مجلد media، ثم عدّل cues بالأسفل
   media: { intro: 'media/intro.mp4', music: 'media/music.mp3', voice: 'media/voice.mp3' },
   // تنقّل الصفحة مع كلام المعلّق (اختياري): اكتب الثانية التي يذكر فيها كل قسم، مثل:
   // [[10, '#invitation'], [17, '#event'], [21, '.calendar'], [32, '#venue'], [36, '#stars']]
-  cues: [],
+  cues: [[14.52, '#invitation'], [19.10, '#event'], [22.38, '.calendar'], [27.54, '#venue']],
 
   // ── قاعدة البيانات (Supabase) ──
   slug: 'hassan', // معرّف الدعوة بالإنجليزية. لكل عريس معرّف مختلف
