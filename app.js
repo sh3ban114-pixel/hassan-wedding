@@ -4,7 +4,7 @@ if(window.IntersectionObserver){
  const view=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');view.unobserve(e.target)}}));
  document.querySelectorAll('section').forEach(s=>{
  [...s.children].forEach((el,i)=>el.style.setProperty('--delay',i*.12+'s'));
- s.querySelectorAll('label,.duo img').forEach((el,i)=>el.style.setProperty('--delay',(.22+i*.16)+'s'));view.observe(s)
+ s.querySelectorAll('label,.duo img,.cast figure').forEach((el,i)=>el.style.setProperty('--delay',(.22+i*.16)+'s'));view.observe(s)
  })
 }
 if($('#cover')){
@@ -16,7 +16,7 @@ if($('#cover')){
  setTimeout(()=>first.scrollIntoView(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:1900)
  }
  $('#letter').onclick=$('#open').onclick=enter;
- if(['#father','#invitation','#event','#wishes'].includes(location.hash)){$('#chapters').hidden=false;$(location.hash).scrollIntoView()}
+ if(['#father','#invitation','#event','#stars','#wishes'].includes(location.hash)){$('#chapters').hidden=false;$(location.hash).scrollIntoView()}
  function tick(){
  let n=Math.ceil((Date.parse(CARD.dinnerAt)-Date.now())/1000);
  $('#clock').innerHTML=n<=0?'بارك الله لهما وجمع بينهما في خير':[Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map((x,i)=>'<span><b>'+String(x).padStart(2,'0')+'</b>'+['يوم','ساعة','دقيقة','ثانية'][i]+'</span>').join('')

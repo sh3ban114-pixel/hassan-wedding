@@ -107,3 +107,15 @@ output,.login{display:block;margin-top:20px;color:#f6d99d}.login{font-size:16px;
 
 /* إضافات صفحة الذكرى */
 #book .arch{margin:18px auto}#book{width:min(100%,440px)}#thanks p{max-width:420px}
+
+/* صفحة يحيي الحفل */
+#father .second{font-size:clamp(18px,4.9vw,26px);color:#f4e6c8}
+.starts{color:#f3d599}
+#stars{background:radial-gradient(#323648,#202330)}
+.cast{width:min(100%,470px);display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px;margin:20px auto 12px}
+.cast figure{margin:0;min-width:0}
+.cast img{display:block;width:min(100%,88px);aspect-ratio:3/4;object-fit:cover;object-position:top;margin:0 auto 9px;border-radius:46px 46px 10px 10px;border:1px solid #e6c98f;outline:1px solid #e2c28a44;outline-offset:4px;box-shadow:0 10px 22px #0a0c1677}
+.cast figcaption{font:15px/1.45 D;color:#fff6df}
+.cast small{display:block;font:13px/1.6 T,Tahoma;color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.motion .cast figure{opacity:0}.motion .show .cast figure{animation:reveal .85s var(--delay,0s) ease-out forwards}}
+#stars .cast+.line{font-size:16px;white-space:nowrap}

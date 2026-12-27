@@ -1,0 +1,35 @@
+name: حفظ الذكرى تلقائيًا
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 12:17 ظهرًا بتوقيت السعودية
+    - cron: '17 21 * * *'  # 12:17 صباحًا بتوقيت السعودية
+  workflow_dispatch:
+    inputs:
+      save_now:
+        description: احفظ الآن دون انتظار انتهاء الزواج
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+concurrency: save-memory
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/save-memory.mjs
+        env:
+          GROOM_PASSWORD: ${{ secrets.GROOM_PASSWORD }}
+          SAVE_NOW: ${{ inputs.save_now }}
+      - name: نشر الذكرى
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A memory
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'حفظ ذكريات ليلة العمر'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

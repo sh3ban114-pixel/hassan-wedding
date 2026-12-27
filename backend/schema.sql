@@ -59,7 +59,7 @@ begin
   on conflict (id) do nothing;
 end $$;
 
--- لك أنت فقط، بعد إنشاء حساب العريس:  select public.add_wedding('ali');
+-- لك أنت فقط، بعد إنشاء حساب العريس:  select public.add_wedding('hassan');
 create or replace function public.add_wedding(p_event text) returns text
 language plpgsql security definer set search_path = '' as $$
 declare v_owner uuid;

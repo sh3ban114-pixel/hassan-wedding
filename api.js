@@ -28,10 +28,11 @@ async function storedMedia(){
 }
 const fileURL=path=>CARD.supabaseUrl+'/storage/v1/object/public/wedding-media/'+path;
 // الملف المرفوع من لوحة العريس له الأولوية، وإلا فملفات مجلد media
+const present=path=>path?fetch(path,{method:'HEAD'}).then(r=>r.ok?path:'').catch(()=>''):'';
 async function mediaSettings(){
  const wait=new Promise(done=>setTimeout(done,2500,{}));
  const stored=await Promise.race([storedMedia().catch(()=>({})),wait]),out={};
- for(const kind of ['intro','music','voice'])out[kind]=stored[kind]===undefined?CARD.media[kind]:stored[kind]?fileURL(stored[kind]):'';
+ for(const kind of ['intro','music','voice'])out[kind]=stored[kind]===undefined?await present(CARD.media[kind]):stored[kind]?fileURL(stored[kind]):'';
  return out
 }
 async function saveMedia(kind,file,password){

@@ -1,21 +1,21 @@
-# دعوة زواج علي
+# دعوة زواج حسن
 
 موقع ثابت يعمل على GitHub Pages مباشرة. التهاني تُسجّل في Supabase، والذكرى تُحفظ هنا تلقائيًا بعد الزواج.
 
 ## 1. النشر
 
-1. أنشئ مستودعًا جديدًا (Public) باسم `ali-wedding`.
+1. أنشئ مستودعًا جديدًا (Public) باسم `hassan-wedding`.
 2. **Add file ← Upload files**، واسحب **محتويات** المجلد، ثم **Commit changes**.
    مجلد `.github` مخفي في الماك: اضغط `Cmd + Shift + .` ليظهر، وتأكد أنه رُفع لأنه المسؤول عن حفظ الذكرى.
 3. **Settings ← Pages ← Deploy from a branch**، الفرع `main` والمجلد `/ (root)`، ثم **Save**.
 
-الرابط: `https://sh3ban114-pixel.github.io/ali-wedding/`
+الرابط: `https://sh3ban114-pixel.github.io/hassan-wedding/`
 
 ## 2. تفعيل التهاني (Supabase)
 
 1. **SQL Editor**: الصق `backend/schema.sql` كاملًا وشغّله. لا يمس جداول دعواتك السابقة.
-2. **Authentication ← Users ← Add user**: البريد `ali@groom.invalid`، وكلمة مرور قوية من 12 حرفًا أو أكثر، مع **Auto confirm**. هذه الكلمة هي رمز دخول العريس.
-3. **SQL Editor**: `select public.add_wedding('ali');`
+2. **Authentication ← Users ← Add user**: البريد `hassan@groom.invalid`، وكلمة مرور قوية من 12 حرفًا أو أكثر، مع **Auto confirm**. هذه الكلمة هي رمز دخول العريس.
+3. **SQL Editor**: `select public.add_wedding('hassan');`
 
 ## 3. تفعيل حفظ الذكرى تلقائيًا
 
@@ -36,8 +36,10 @@
 | ماذا | أين |
 |---|---|
 | الأسماء والتاريخ والمكان والأرقام والعد التنازلي | `config.js` |
-| الصور | `ali.webp` و`companion.webp`، أو غيّر أسماءها في `config.js` |
-| الفيديو والموسيقى والتعليق | مجلد `media`، أو من لوحة العريس `groom.html` |
-| عنوان وصورة معاينة واتساب | أعلى `index.html`، والصورة `ali-family.jpg` |
+| الصور | `groom.webp` و`father.webp`، وصور المشاركين في `stars`، أو غيّر أسماءها في `config.js` |
+| التعليق الصوتي | ارفع التسجيل باسم `voice.mp3` في مجلد `media` فيشتغل تلقائيًا |
+| المشاركون في الحفل | `stars` في `config.js` |
+| الفيديو والموسيقى | مجلد `media`، أو من لوحة العريس `groom.html` |
+| عنوان وصورة معاينة واتساب | أعلى `index.html`، والصورة `preview.jpg` |
 
 لعريس آخر: مستودع جديد، و`slug` مختلف في `config.js`، ثم كرر الخطوتين 2 و3 بالاسم الجديد دون إعادة تشغيل `schema.sql`، واحذف `memory/data.json` إن وُجد.
